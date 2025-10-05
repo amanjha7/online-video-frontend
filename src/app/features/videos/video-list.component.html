@@ -1,6 +1,6 @@
 <h2>Videos</h2>
 
-<button mat-raised-button color="primary" (click)="addVideo()">+ Add Video</button>
+<button mat-raised-button color="primary" *ngIf="videos.length" (click)="addVideo()">+ Add Video</button>
 
 <ng-container *ngIf="videos.length; else noVideos">
   <div class="video-grid">
