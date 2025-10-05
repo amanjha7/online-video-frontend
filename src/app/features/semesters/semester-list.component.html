@@ -1,0 +1,20 @@
+<h2>Semesters</h2>
+
+<button mat-raised-button color="primary" (click)="openAddSemester()">+ Add Semester</button>
+
+<div class="semester-grid" *ngIf="semesters.length; else noSemester">
+  <mat-card *ngFor="let sem of semesters" class="semester-card">
+    <mat-card-title>{{ sem.name }}</mat-card-title>
+
+    <mat-card-actions>
+      <button mat-stroked-button color="accent" [routerLink]="['/semester', sem._id, 'subjects']">
+        View Subjects
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<ng-template #noSemester>
+  <p class="no-data">No semesters available.</p>
+  <button mat-raised-button color="accent" (click)="openAddSemester()">Add First Semester</button>
+</ng-template>

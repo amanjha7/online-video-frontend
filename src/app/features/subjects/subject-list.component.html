@@ -1,0 +1,26 @@
+<h2>Subjects</h2>
+
+<button mat-raised-button color="primary" (click)="openForm()">+ Add Subject</button>
+
+<div class="subject-grid" *ngIf="subjects.length; else noSubjects">
+  <mat-card *ngFor="let subj of subjects" class="subject-card">
+    <mat-card-title>{{ subj.title }}</mat-card-title>
+
+    <mat-card-actions>
+      <button mat-icon-button color="primary" (click)="openForm(subj)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" (click)="deleteSubject(subj._id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+      <button mat-stroked-button color="accent" [routerLink]="['/subject', subj._id, 'videos']">
+        View Videos
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<ng-template #noSubjects>
+  <p class="no-data">No subjects available.</p>
+  <button mat-raised-button color="accent" (click)="openForm()">Add First Subject</button>
+</ng-template>

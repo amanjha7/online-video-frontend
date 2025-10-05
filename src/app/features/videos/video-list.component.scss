@@ -1,0 +1,28 @@
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  mat-card-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  mat-card-image {
+    max-height: 180px;
+    object-fit: cover;
+  }
+}
+
+.no-data {
+  margin: 16px 0;
+  font-style: italic;
+  color: #666;
+}

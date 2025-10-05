@@ -1,0 +1,32 @@
+<h2>Videos</h2>
+
+<button mat-raised-button color="primary" (click)="addVideo()">+ Add Video</button>
+
+<ng-container *ngIf="videos.length; else noVideos">
+  <div class="video-grid">
+    <mat-card *ngFor="let v of videos" class="video-card">
+      <mat-card-header>
+        <mat-card-title>{{ v.title }}</mat-card-title>
+      </mat-card-header>
+
+      <img mat-card-image [src]="v.thumbnailUrl || 'assets/default-video.png'" alt="{{ v.title }}">
+
+      <mat-card-actions>
+        <button mat-icon-button color="primary" (click)="play(v)">
+          <mat-icon>play_arrow</mat-icon>
+        </button>
+        <button mat-icon-button color="accent" (click)="edit(v)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="remove(v)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</ng-container>
+
+<ng-template #noVideos>
+  <p class="no-data">No videos available.</p>
+  <button mat-raised-button color="accent" (click)="addVideo()">Add First Video</button>
+</ng-template>
